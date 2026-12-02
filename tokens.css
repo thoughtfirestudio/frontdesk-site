@@ -1,0 +1,110 @@
+/*
+ * ThoughtFire Studio — Design Tokens
+ * Source of truth for all ThoughtFire UI work.
+ * Import this file; never hardcode these values.
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,0..100,0..1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap');
+
+:root {
+
+  /* ─── COLOR ─────────────────────────────────────────── */
+
+  /* Neutrals */
+  --tf-ink:        #1a1614;   /* primary text, headings */
+  --tf-ink-soft:   #2d2622;   /* secondary text, body on dark */
+  --tf-slate:      #5a534b;   /* muted text, captions, metadata */
+  --tf-rule:       #d4c8b0;   /* borders, dividers */
+  --tf-cream-2:    #e8dfcc;   /* card/panel backgrounds */
+  --tf-cream:      #f4ede0;   /* page background — always */
+
+  /* Ember (accent — use sparingly, one focal use per page) */
+  --tf-ember-deep: #8f3e22;   /* tagline, italic emphasis color */
+  --tf-ember:      #c75d3a;   /* primary accent: marks, labels, links */
+  --tf-ember-soft: #d97a55;   /* hover states, softer accent moments */
+
+  /* Forest (secondary accent — very sparing) */
+  --tf-forest:     #4a5e44;
+
+  /* Semantic aliases */
+  --color-bg:         var(--tf-cream);
+  --color-bg-raised:  var(--tf-cream-2);
+  --color-text:       var(--tf-ink);
+  --color-text-muted: var(--tf-slate);
+  --color-accent:     var(--tf-ember);
+  --color-accent-dim: var(--tf-ember-deep);
+  --color-border:     var(--tf-rule);
+
+
+  /* ─── TYPOGRAPHY ─────────────────────────────────────── */
+  /* Two serifs, two roles: Fraunces (display, ≥24px, weight 400 only) and
+     Newsreader (body). Fraunces variation is locked: opsz 144 / SOFT 35 / WONK 0. */
+
+  --font-display: 'Fraunces', Georgia, serif;   /* wordmark, titles, large display */
+  --font-body:    'Newsreader', Georgia, serif; /* body, captions, italic emphasis */
+
+  /* Fraunces axis lock — apply wherever --font-display is used. */
+  --display-opsz: 144;
+  --display-soft: 35;
+  --display-wonk: 0;
+
+  /* Scale — recalibrated for Fraunces (sizes in rem). */
+  --text-xs:   0.75rem;    /* 12px — labels, caps, metadata */
+  --text-sm:   0.8125rem;  /* 13px — captions */
+  --text-base: 1rem;       /* 16px — default body */
+  --text-md:   1.0625rem;  /* 17px — comfortable reading body */
+  --text-lg:   1.3125rem;  /* 21px — lockup text (Newsreader) */
+  --text-xl:   1.5rem;     /* 24px — smallest Fraunces size */
+  --text-2xl:  clamp(1.625rem, 2.4vw, 1.875rem); /* 26px → 30px — section titles */
+  --text-3xl:  clamp(2rem, 3.2vw, 2.375rem);     /* 32px → 38px — large display */
+  --text-4xl:  clamp(2.5rem, 4.8vw, 3.5rem);     /* 40px → 56px — hero wordmark */
+
+  /* Leading */
+  --leading-tight:   1.12;
+  --leading-snug:    1.25;
+  --leading-normal:  1.4;
+  --leading-relaxed: 1.6;
+  --leading-body:    1.72;
+
+  /* Tracking */
+  --tracking-tight: -0.024em;
+  --tracking-wide:  0.04em;
+  --tracking-caps:  0.18em;  /* standard uppercase label tracking */
+
+  /* Weight — Fraunces stays at regular; semibold is for Newsreader only. */
+  --weight-regular:  400;
+  --weight-semibold: 600;
+
+
+  /* ─── SPACING ────────────────────────────────────────── */
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-18: 72px;
+
+
+  /* ─── RADIUS ─────────────────────────────────────────── */
+
+  --radius-sm:  8px;
+  --radius-md:  10px;
+  --radius-lg:  12px;
+  --radius-xl:  14px;
+
+
+  /* ─── LAYOUT ─────────────────────────────────────────── */
+
+  --max-content: 880px;
+  --max-prose:   640px;
+  --max-quote:   720px;
+
+}

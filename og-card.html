@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>OG card (render source)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,0..100,0..1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1200px; height: 630px; }
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: 1200px;
+      height: 630px;
+      padding: 72px 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .display {
+      font-family: var(--font-display);
+      font-weight: var(--weight-regular);
+      font-variation-settings: "opsz" var(--display-opsz), "SOFT" var(--display-soft), "WONK" var(--display-wonk);
+      letter-spacing: var(--tracking-tight);
+      line-height: 1.05;
+    }
+    .eyebrow {
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-caps);
+      color: var(--color-text-muted);
+    }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .lockup { display: inline-flex; align-items: center; gap: 14px; font-size: var(--text-lg); color: var(--color-text); }
+    .lockup .sub { color: var(--color-text-muted); }
+    .ring { width: 34px; height: 34px; flex: none; }
+    h1 { font-size: 74px; max-width: 16ch; color: var(--color-text); }
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px solid var(--color-border);
+      padding-top: 28px;
+      color: var(--color-text-muted);
+      font-size: var(--text-lg);
+    }
+    .url { font-size: var(--text-md); color: var(--color-text); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top">
+      <span class="lockup">
+        <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="34" style="fill: var(--tf-ember)"/><circle cx="50" cy="50" r="18" style="fill: var(--tf-cream)"/></svg>
+        ThoughtFire Front Desk
+      </span>
+      <span class="eyebrow">Dental phone reception</span>
+    </div>
+
+    <h1 class="display">Every call answered, every patient booked.</h1>
+
+    <div class="bottom">
+      <span>A service by ThoughtFire Studio</span>
+      <span class="url">frontdesk.thoughtfirestudio.com</span>
+    </div>
+  </div>
+</body>
+</html>

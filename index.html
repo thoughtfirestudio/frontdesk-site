@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThoughtFire Front Desk — Every call answered, every patient booked</title>
+  <meta name="description" content="After-hours and overflow phone reception for independent dental practices, installed by ThoughtFire Studio.">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Social share (og.png rendered from og-card.html at 1200x630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://frontdesk.thoughtfirestudio.com/">
+  <meta property="og:title" content="ThoughtFire Front Desk — Every call answered, every patient booked">
+  <meta property="og:description" content="After-hours and overflow phone reception for independent dental practices, installed by ThoughtFire Studio.">
+  <meta property="og:image" content="https://frontdesk.thoughtfirestudio.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ThoughtFire Front Desk — Every call answered, every patient booked">
+  <meta name="twitter:description" content="After-hours and overflow phone reception for independent dental practices, installed by ThoughtFire Studio.">
+  <meta name="twitter:image" content="https://frontdesk.thoughtfirestudio.com/og.png">
+
+  <!-- Variable WOFF2 from Google Fonts so opsz / SOFT / WONK axes survive.
+       Loaded via <link> (not @import) to guarantee the variable file, never a static TTF. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,0..100,0..1,400&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+
+  <!-- Parent brand tokens, vendored into this folder so the site deploys as a
+       self-contained static bundle. Mirror of brand/tokens.css — keep in sync. -->
+  <link rel="stylesheet" href="tokens.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: var(--leading-body);
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      padding: var(--space-8) var(--space-5) var(--space-18);
+    }
+
+    .container { max-width: var(--max-content); margin: 0 auto; }
+    .prose { max-width: var(--max-prose); }
+
+    /* Typography helpers. Fraunces is locked at weight 400 with fixed axes. */
+    .display {
+      font-family: var(--font-display);
+      font-weight: var(--weight-regular);
+      font-variation-settings: "opsz" var(--display-opsz), "SOFT" var(--display-soft), "WONK" var(--display-wonk);
+      letter-spacing: var(--tracking-tight);
+      line-height: var(--leading-tight);
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-caps);
+      color: var(--color-text-muted);
+      display: block;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--color-border);
+      margin-bottom: var(--space-14);
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .brand-lockup { font-size: var(--text-lg); color: var(--color-text); text-decoration: none; }
+
+    /* Parent trust badge. Deliberately quieter than the product lockup so the page
+       reads as frontdesk.thoughtfirestudio.com first and the studio second. */
+    .parent-badge { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+    .parent-badge a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--color-border);
+    }
+
+    .parent-badge a:hover { text-decoration-color: var(--color-accent); }
+
+    /* Hero */
+    .hero { margin-bottom: var(--space-16); }
+    .hero .eyebrow { margin-bottom: var(--space-4); }
+    .hero h1 { font-size: var(--text-4xl); margin-bottom: var(--space-6); max-width: 18ch; }
+
+    .hero-lead {
+      font-size: var(--text-md);
+      line-height: var(--leading-relaxed);
+      color: var(--tf-ink-soft);
+      max-width: var(--max-prose);
+      margin-bottom: var(--space-8);
+    }
+
+    /* The single ember focal point: the live demo number. */
+    .demo-box {
+      background-color: var(--color-bg-raised);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-7) var(--space-8);
+      max-width: var(--max-prose);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-caps);
+      color: var(--tf-forest);
+      font-weight: var(--weight-semibold);
+    }
+
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background-color: var(--tf-forest); }
+
+    .demo-number {
+      font-size: var(--text-3xl);
+      color: var(--color-accent);
+      text-decoration: none;
+      display: inline-block;
+      transition: color 0.15s ease;
+    }
+
+    .demo-number:hover { color: var(--color-accent-dim); }
+
+    .demo-prompt {
+      font-size: var(--text-sm);
+      line-height: var(--leading-normal);
+      color: var(--color-text-muted);
+      border-top: 1px solid var(--color-border);
+      padding-top: var(--space-4);
+    }
+
+    /* Sections */
+    section { padding: var(--space-12) 0; border-top: 1px solid var(--color-border); }
+    section .eyebrow { margin-bottom: var(--space-3); }
+    section h2 { font-size: var(--text-2xl); margin-bottom: var(--space-6); }
+
+    /* Stats grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-6);
+      margin-top: var(--space-8);
+    }
+
+    .stat-card {
+      background-color: var(--color-bg-raised);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+    }
+
+    .stat-figure {
+      font-family: var(--font-display);
+      font-weight: var(--weight-regular);
+      font-variation-settings: "opsz" var(--display-opsz), "SOFT" var(--display-soft), "WONK" var(--display-wonk);
+      letter-spacing: var(--tracking-tight);
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-2);
+      color: var(--color-text);
+    }
+
+    .stat-desc { font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--color-text-muted); }
+
+    /* Steps */
+    .steps-list { display: grid; gap: var(--space-6); max-width: var(--max-prose); }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: var(--space-4);
+      align-items: baseline;
+    }
+
+    .step-num {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      font-variant-numeric: tabular-nums;
+      font-weight: var(--weight-semibold);
+    }
+
+    .step-title { font-weight: var(--weight-semibold); margin-bottom: var(--space-1); display: block; }
+
+    /* FAQ */
+    .faq-grid { display: grid; gap: var(--space-7); max-width: var(--max-prose); }
+    .faq-q { font-weight: var(--weight-semibold); font-size: var(--text-md); margin-bottom: var(--space-2); }
+    .faq-a { color: var(--tf-ink-soft); }
+
+    /* Pricing */
+    .pricing-panel {
+      background-color: var(--color-bg-raised);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      max-width: var(--max-prose);
+    }
+
+    .pricing-row {
+      padding-bottom: var(--space-5);
+      margin-bottom: var(--space-5);
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .pricing-row:last-of-type { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+
+    .pricing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .pricing-label { font-weight: var(--weight-semibold); }
+    .pricing-desc { font-size: var(--text-sm); line-height: var(--leading-normal); color: var(--color-text-muted); margin-top: var(--space-1); }
+
+    .price-amount {
+      font-family: var(--font-display);
+      font-weight: var(--weight-regular);
+      font-variation-settings: "opsz" var(--display-opsz), "SOFT" var(--display-soft), "WONK" var(--display-wonk);
+      letter-spacing: var(--tracking-tight);
+      font-size: var(--text-2xl);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .guarantee-note {
+      font-size: var(--text-sm);
+      line-height: var(--leading-normal);
+      color: var(--tf-ink-soft);
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      margin-top: var(--space-5);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: var(--space-16);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    footer a {
+      color: var(--color-text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--color-border);
+    }
+
+    footer a:hover { text-decoration-color: var(--color-accent); }
+
+    @media (max-width: 600px) {
+      body { padding: var(--space-6) var(--space-4) var(--space-14); }
+      .demo-box, .pricing-panel { padding: var(--space-5); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Product-first lockup, parent-backed. Front Desk is the home for this
+         service line; ThoughtFire Studio is the studio that installs and bills it. -->
+    <header>
+      <a href="/" class="brand-lockup">ThoughtFire Front Desk</a>
+      <span class="parent-badge">
+        A service by <a href="https://thoughtfirestudio.com">ThoughtFire Studio</a>
+      </span>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <div class="hero">
+        <span class="eyebrow">Dental Phone Reception · Installed &amp; Managed</span>
+        <h1 class="display">Every call answered, every patient booked.</h1>
+        <p class="hero-lead">
+          Your front desk misses calls during procedures, at lunch, and after hours. ThoughtFire
+          Front Desk answers in your practice's own name and places appointments straight into the
+          calendar you already use.
+        </p>
+
+        <!-- The single ember focal point: the live demo line. -->
+        <div class="demo-box">
+          <div class="demo-header">
+            <span class="eyebrow">Call it and see · 24/7 live line</span>
+            <span class="live-indicator"><span class="live-dot"></span> Line active</span>
+          </div>
+          <!-- TODO: replace with your live Retell/Twilio demo number before deploying. -->
+          <a href="tel:+17605550199" class="display demo-number tabular">(760) 555-0199</a>
+          <p class="demo-prompt">
+            <strong>Try playing a new patient:</strong> call the number above and say you've had
+            tooth pain since the weekend, carry PPO insurance, and want to be seen this week.
+            Watch how calmly it books you.
+          </p>
+        </div>
+      </div>
+
+      <!-- 01 · The Problem -->
+      <section>
+        <span class="eyebrow">01 · The Problem</span>
+        <h2 class="display">Callers who reach voicemail do not call back.</h2>
+        <div class="prose">
+          <p>
+            Most practices are busy. When two lines ring while your coordinator is checking out a
+            patient, the third caller goes to voicemail. They do not leave a message. They hang up
+            and book with the next office on the list.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-figure">~35%</p>
+            <p class="stat-desc">of calls go unanswered during peak hours, lunch, and evenings.</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-figure">~75%</p>
+            <p class="stat-desc">of callers who hit voicemail never leave a message or call back.</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-figure">24/7</p>
+            <p class="stat-desc">coverage during procedures, lunch, evenings, and weekends.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · Installation -->
+      <section>
+        <span class="eyebrow">02 · Installation</span>
+        <h2 class="display">It works alongside your front desk.</h2>
+
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-num">01</span>
+            <div>
+              <span class="step-title">Answers in your practice's own name</span>
+              Trained on your providers, hours, accepted PPO plans, and scheduling rules. It never
+              mentions ThoughtFire.
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">02</span>
+            <div>
+              <span class="step-title">Captures intake and books the slot</span>
+              Handles new-patient intake, emergency triage, and rescheduling, writing directly to
+              your practice management calendar or sending an instant summary to your front desk.
+            </div>
+          </div>
+          <div class="step-item">
+            <span class="step-num">03</span>
+            <div>
+              <span class="step-title">Knows when to step aside</span>
+              Anything clinical, billing-related, or complex is flagged for your team with a full
+              transcript and callback number.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 · Straight Answers -->
+      <section>
+        <span class="eyebrow">03 · Straight Answers</span>
+        <h2 class="display">Common questions from practice owners.</h2>
+
+        <div class="faq-grid">
+          <div>
+            <p class="faq-q">"I don't want a robot answering my patients."</p>
+            <p class="faq-a">Neither do we. If a caller reaches your live front desk, they talk to your team. Front Desk only steps in when a line rings out, at lunch, or after 5 PM, when the alternative is a dead-end voicemail.</p>
+          </div>
+          <div>
+            <p class="faq-q">"We already use an answering service."</p>
+            <p class="faq-a">Answering services take a message so your staff can play phone tag tomorrow. By tomorrow morning, that patient has already booked elsewhere. Front Desk books the appointment while they are still on the line.</p>
+          </div>
+          <div>
+            <p class="faq-q">"Can it handle dental insurance?"</p>
+            <p class="faq-a">It captures whether the patient has PPO, HMO, or self-pay and notes their carrier in the booking. Your front desk still verifies benefits before the visit, just like they do today.</p>
+          </div>
+          <div>
+            <p class="faq-q">"What happens after installation?"</p>
+            <p class="faq-a">The system runs remotely in the cloud. We install it, tune it alongside your staff for the first thirty days, and handle schedule or provider updates remotely, usually in under ten minutes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 · Terms -->
+      <section>
+        <span class="eyebrow">04 · Terms</span>
+        <h2 class="display">Simple, month-to-month pricing.</h2>
+
+        <div class="pricing-panel">
+          <div class="pricing-row">
+            <div class="pricing-top">
+              <p class="pricing-label">One-time build &amp; installation</p>
+              <p class="price-amount">$1,000–$1,500</p>
+            </div>
+            <p class="pricing-desc">Custom call flows, PMS/calendar routing, and the first 30 days of live tuning.</p>
+          </div>
+          <div class="pricing-row">
+            <div class="pricing-top">
+              <p class="pricing-label">Monthly reception</p>
+              <p class="price-amount">$500/mo</p>
+            </div>
+            <p class="pricing-desc">Includes 200 answered minutes/mo ($0.20/min thereafter). 30-day notice.</p>
+          </div>
+          <p class="guarantee-note">
+            <strong>The 30-day promise:</strong> if Front Desk does not book real patients into your
+            schedule during your first 30 days live, we refund your setup fee in full.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>
+        <strong>ThoughtFire Front Desk</strong> · Built and installed by
+        <a href="https://thoughtfirestudio.com">ThoughtFire Studio</a>
+      </span>
+      <span>Direct contact: <a href="mailto:david@thoughtfirestudio.com">david@thoughtfirestudio.com</a></span>
+    </footer>
+  </div>
+
+</body>
+</html>
