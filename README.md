@@ -25,3 +25,16 @@ Source of truth for copy, pricing, and the offer itself is
 
 Coolify (forge → studio), static buildpack, publish directory `/`.
 Pushes to `master` auto-deploy.
+
+## Current state (2026-12-02)
+
+- **Live** at frontdesk.thoughtfirestudio.com (200, valid cert). Coolify app
+  `ung5on8yonfkyve6ywcmldho` on studio `178.104.35.18`, static, publish `/`,
+  auto-deploy from `master`. Cloudflare `A frontdesk → 178.104.35.18`, proxied.
+- Open items:
+  1. **The demo number `(760) 555-0199` is a placeholder** while the box reads
+     "Line active". Replace with the real line before any walk-in outreach — the
+     page is public and the claim is false.
+  2. `ThoughtFire Front Desk` exists only for dental. Home services is a planned
+     second vertical on the same service-line name — clone this template, don't
+     invent a brand.
